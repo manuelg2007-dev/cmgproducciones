@@ -34,6 +34,18 @@ const galleries = {
     'img/infantil/zadkiel/zadkiel-09.webp',
     'img/infantil/zadkiel/zadkiel-10.webp',
   ],
+  'infantil-pablo': [
+    'img/infantil/pablo/pablo-01.webp',
+    'img/infantil/pablo/pablo-02.webp',
+    'img/infantil/pablo/pablo-03.webp',
+    'img/infantil/pablo/pablo-04.webp',
+    'img/infantil/pablo/pablo-05.webp',
+    'img/infantil/pablo/pablo-06.webp',
+    'img/infantil/pablo/pablo-07.webp',
+    'img/infantil/pablo/pablo-08.webp',
+    'img/infantil/pablo/pablo-09.webp',
+    'img/infantil/pablo/pablo-10.webp',
+  ],
   'empresas-roger-molinas': [
     'img/empresas/roger-molinas/CMG_9445.webp', 'img/empresas/roger-molinas/CMG_9447.webp', 'img/empresas/roger-molinas/CMG_9452.webp',
     'img/empresas/roger-molinas/CMG_9455.webp', 'img/empresas/roger-molinas/CMG_9459.webp', 'img/empresas/roger-molinas/CMG_9466.webp',
