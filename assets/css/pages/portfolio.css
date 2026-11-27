@@ -357,6 +357,7 @@ body {
   transition: transform 0.5s ease, opacity 0.3s;
 }
 .vid-thumb:hover img { transform: scale(1.04); opacity: 0.85; }
+.vid-thumb { text-decoration: none; }
 .vid-thumb:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 .vid-play {
   position: absolute; top: 50%; left: 50%;
@@ -398,7 +399,7 @@ body {
 /* Capa de reproducción a pantalla completa */
 body.vid-open { overflow: hidden; }
 .vid-stage {
-  position: fixed; inset: 0; z-index: 10000;
+  position: fixed; inset: 0; z-index: 10000; height: 100vh; height: 100dvh;
   background: #000; display: flex; align-items: center; justify-content: center;
 }
 .vid-stage .vid-frame {
@@ -406,8 +407,9 @@ body.vid-open { overflow: hidden; }
   border: 0; background: #000; object-fit: contain;
 }
 .vid-close {
-  position: absolute; top: 14px; right: 14px; z-index: 1;
-  width: 44px; height: 44px; border-radius: 50%;
+  position: absolute; z-index: 2;
+  top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
+  width: 48px; height: 48px; border-radius: 50%;
   background: rgba(0,0,0,0.6); border: 1px solid var(--gold); color: var(--gold);
   font-size: 1.1rem; line-height: 1; cursor: pointer;
 }

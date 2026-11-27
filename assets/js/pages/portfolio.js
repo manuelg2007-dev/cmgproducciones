@@ -264,8 +264,8 @@ function playVideo(buttonEl) {
     player.src = localSrc;
     player.controls = true;
     player.autoplay = true;
-    // iPhone no soporta la Fullscreen API en <video>: sin playsinline usa su pantalla completa nativa.
-    player.playsInline = !!document.fullscreenEnabled;
+    // Siempre en línea dentro de la capa: así el botón ✕ para salir existe también en iPhone.
+    player.playsInline = true;
     player.preload = 'auto';
     player.setAttribute('controlslist', 'nodownload');
     player.setAttribute('aria-label', title);
