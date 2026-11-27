@@ -242,7 +242,7 @@ function playVideo(buttonEl) {
   const id = buttonEl.dataset.videoId;
   const localSrc = buttonEl.dataset.videoSrc;
   const isYoutube = /^[\w-]{11}$/.test(id || '');
-  const isLocal = /^videos\/[\w\-./]+\.mp4$/.test(localSrc || '');
+  const isLocal = /^img\/contenido\/[\w\-./]+\.mp4$/.test(localSrc || '');
   if (!card || (!isYoutube && !isLocal)) return;
 
   document.querySelectorAll('.vid-card .vid-frame').forEach((f) => restoreVideo(f.closest('.vid-card')));
