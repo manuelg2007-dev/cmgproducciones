@@ -222,30 +222,40 @@ function switchSubCategory(categoryId, subId, buttonEl) {
 }
 
 /**
- * Video facade: each card shows a YouTube thumbnail and only loads the
- * real player (iframe) when clicked — keeps the page light (Core Web
- * Vitals) and avoids 6 simultaneous player downloads. Only one video
- * plays at a time: starting another restores the previous thumbnail.
+ * Reproductor a pantalla completa. Cada tarjeta muestra una miniatura
+ * (facade) y el reproductor real (YouTube o MP4 local) se crea solo al
+ * hacer clic, dentro de una capa negra que cubre toda la ventana y que
+ * además pide pantalla completa real. La miniatura nunca se toca: al
+ * terminar el video (o al cerrar / salir con Esc) la capa se elimina y
+ * todo vuelve exactamente al origen.
  */
-const videoFacades = new WeakMap(); // card element -> original thumbnail button
+let activeStage = null; // { stage, opener }
 
-function restoreVideo(card) {
-  const facade = videoFacades.get(card);
-  const player = card.querySelector('.vid-frame');
-  if (!facade || !player) return;
-  player.replaceWith(facade);
-  videoFacades.delete(card);
+function closeVideo() {
+  if (!activeStage) return;
+  const { stage, opener } = activeStage;
+  activeStage = null;
+  const fs = document.fullscreenElement || document.webkitFullscreenElement;
+  stage.remove();
+  document.body.classList.remove('vid-open');
+  if (fs && (document.exitFullscreen || document.webkitExitFullscreen)) {
+    try {
+      const r = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      if (r && r.catch) r.catch(() => {});
+    } catch (_) { /* ya salió */ }
+  }
+  if (opener && opener.isConnected) opener.focus({ preventScroll: true });
 }
 
 function playVideo(buttonEl) {
-  const card = buttonEl.closest('.vid-card');
   const id = buttonEl.dataset.videoId;
   const localSrc = buttonEl.dataset.videoSrc;
   const isYoutube = /^[\w-]{11}$/.test(id || '');
   const isLocal = /^img\/contenido\/[\w\-./]+\.mp4$/.test(localSrc || '');
-  if (!card || (!isYoutube && !isLocal)) return;
+  if (!isYoutube && !isLocal) return;
 
-  document.querySelectorAll('.vid-card .vid-frame').forEach((f) => restoreVideo(f.closest('.vid-card')));
+  closeVideo();
+  const title = buttonEl.dataset.title || 'Video · C.M.G. Producciones';
 
   let player;
   if (isLocal) {
@@ -258,33 +268,15 @@ function playVideo(buttonEl) {
     player.playsInline = !!document.fullscreenEnabled;
     player.preload = 'auto';
     player.setAttribute('controlslist', 'nodownload');
-    player.setAttribute('aria-label', buttonEl.dataset.title || 'Video · C.M.G. Producciones');
+    player.setAttribute('aria-label', title);
+    player.addEventListener('ended', closeVideo);
+    player.addEventListener('webkitendfullscreen', closeVideo); // iPhone: cierra el modo nativo
   } else {
     player = document.createElement('iframe');
     player.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-    player.title = buttonEl.dataset.title || 'Video · C.M.G. Producciones';
-    player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    player.title = title;
+    player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture';
     player.allowFullscreen = true;
-  }
-  player.className = 'vid-frame';
-
-  videoFacades.set(card, buttonEl);
-  buttonEl.replaceWith(player);
-  player.focus();
-
-  // Pantalla completa (se llama dentro del gesto de clic) y vuelta al origen al terminar.
-  const goFullscreen = player.requestFullscreen || player.webkitRequestFullscreen;
-  if (goFullscreen) {
-    try {
-      const result = goFullscreen.call(player);
-      if (result && result.catch) result.catch(() => {});
-    } catch (_) { /* queda en línea si el navegador lo impide */ }
-  }
-
-  if (isLocal) {
-    player.addEventListener('ended', () => endVideo(card));
-    player.addEventListener('webkitendfullscreen', () => endVideo(card)); // iPhone: cierra el modo nativo
-  } else {
     // Sin cargar la API de YouTube (CSP): se escucha el estado por postMessage.
     player.addEventListener('load', () => {
       const send = (msg) => player.contentWindow.postMessage(JSON.stringify(msg), 'https://www.youtube.com');
@@ -292,32 +284,58 @@ function playVideo(buttonEl) {
       send({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id: 1, channel: 'widget' });
     });
   }
-}
+  player.className = 'vid-frame';
 
-/** Sale de pantalla completa y vuelve a mostrar la miniatura del video. */
-function endVideo(card) {
-  restoreVideo(card); // al quitar el reproductor también se cierra la pantalla completa
-  const fs = document.fullscreenElement || document.webkitFullscreenElement;
-  if (fs) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'vid-close';
+  closeBtn.dataset.action = 'close-video';
+  closeBtn.setAttribute('aria-label', 'Cerrar video');
+  closeBtn.textContent = '✕';
+
+  const stage = document.createElement('div');
+  stage.className = 'vid-stage';
+  stage.setAttribute('role', 'dialog');
+  stage.setAttribute('aria-modal', 'true');
+  stage.setAttribute('aria-label', title);
+  stage.append(player, closeBtn);
+
+  document.body.append(stage);
+  document.body.classList.add('vid-open');
+  activeStage = { stage, opener: buttonEl };
+
+  // Pantalla completa real (dentro del gesto de clic). Si el navegador no la permite,
+  // la capa igual cubre toda la ventana.
+  const goFullscreen = stage.requestFullscreen || stage.webkitRequestFullscreen;
+  if (goFullscreen) {
+    try {
+      const r = goFullscreen.call(stage);
+      if (r && r.catch) r.catch(() => {});
+    } catch (_) { /* queda como capa a ventana completa */ }
+  }
+  player.focus();
 }
 
 function initVideoEndHandlers() {
   // YouTube avisa onStateChange con info 0 = terminó.
   window.addEventListener('message', (event) => {
-    if (event.origin !== 'https://www.youtube.com') return;
+    if (event.origin !== 'https://www.youtube.com' || !activeStage) return;
     let data;
     try { data = JSON.parse(event.data); } catch (_) { return; }
     if (data.event !== 'onStateChange' || data.info !== 0) return;
-    const frame = [...document.querySelectorAll('iframe.vid-frame')].find((f) => f.contentWindow === event.source);
-    if (frame) endVideo(frame.closest('.vid-card'));
+    const frame = activeStage.stage.querySelector('iframe');
+    if (frame && frame.contentWindow === event.source) closeVideo();
   });
-  // Si el usuario sale de pantalla completa (Esc / botón), el video vuelve a su miniatura.
+  // Salir de pantalla completa (Esc / botón del navegador) cierra el video.
   const onFsChange = () => {
-    if (document.fullscreenElement || document.webkitFullscreenElement) return;
-    document.querySelectorAll('.vid-card .vid-frame').forEach((f) => restoreVideo(f.closest('.vid-card')));
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) closeVideo();
   };
   document.addEventListener('fullscreenchange', onFsChange);
   document.addEventListener('webkitfullscreenchange', onFsChange);
+  // Si no hubo pantalla completa real, Esc también cierra la capa.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && activeStage) closeVideo();
+  });
 }
 
 /**
@@ -376,6 +394,9 @@ function initDelegatedActions() {
         break;
       case 'play-video':
         playVideo(el);
+        break;
+      case 'close-video':
+        closeVideo();
         break;
       default:
         break;
