@@ -378,6 +378,24 @@ body {
   color: var(--gray); border-top: 1px solid var(--border);
 }
 
+
+/* Videos locales (MP4 alojados en /videos) — formato horizontal, p. ej. TV */
+.tv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2px; padding-top: 2px;
+}
+.tv-grid .vid-thumb { aspect-ratio: 16/9; }
+.tv-grid .vid-thumb video {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  pointer-events: none; transition: transform 0.5s ease, opacity 0.3s;
+}
+.tv-grid .vid-thumb:hover video { transform: scale(1.04); opacity: 0.85; }
+.vid-card video.vid-frame {
+  width: 100%; aspect-ratio: 16/9; display: block; background: #000; object-fit: contain;
+}
+[hidden] { display: none !important; }
+
 /* ─── LIGHTBOX ───────────────────────────────────── */
 .lightbox {
   display: none; position: fixed; inset: 0; z-index: 9999;

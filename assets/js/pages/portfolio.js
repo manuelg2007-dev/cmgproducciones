@@ -231,29 +231,71 @@ const videoFacades = new WeakMap(); // card element -> original thumbnail button
 
 function restoreVideo(card) {
   const facade = videoFacades.get(card);
-  const iframe = card.querySelector('iframe');
-  if (!facade || !iframe) return;
-  iframe.replaceWith(facade);
+  const player = card.querySelector('.vid-frame');
+  if (!facade || !player) return;
+  player.replaceWith(facade);
   videoFacades.delete(card);
 }
 
 function playVideo(buttonEl) {
   const card = buttonEl.closest('.vid-card');
   const id = buttonEl.dataset.videoId;
-  if (!card || !/^[\w-]{11}$/.test(id || '')) return;
+  const localSrc = buttonEl.dataset.videoSrc;
+  const isYoutube = /^[\w-]{11}$/.test(id || '');
+  const isLocal = /^videos\/[\w\-./]+\.mp4$/.test(localSrc || '');
+  if (!card || (!isYoutube && !isLocal)) return;
 
-  document.querySelectorAll('.vid-card iframe').forEach((f) => restoreVideo(f.closest('.vid-card')));
+  document.querySelectorAll('.vid-card .vid-frame').forEach((f) => restoreVideo(f.closest('.vid-card')));
 
-  const iframe = document.createElement('iframe');
-  iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
-  iframe.title = buttonEl.dataset.title || 'Video · C.M.G. Producciones';
-  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-  iframe.allowFullscreen = true;
-  iframe.className = 'vid-frame';
+  let player;
+  if (isLocal) {
+    // Video alojado en el propio sitio (MP4): reproductor nativo del navegador.
+    player = document.createElement('video');
+    player.src = localSrc;
+    player.controls = true;
+    player.autoplay = true;
+    player.playsInline = true;
+    player.preload = 'auto';
+    player.setAttribute('controlslist', 'nodownload');
+    player.setAttribute('aria-label', buttonEl.dataset.title || 'Video · C.M.G. Producciones');
+  } else {
+    player = document.createElement('iframe');
+    player.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+    player.title = buttonEl.dataset.title || 'Video · C.M.G. Producciones';
+    player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    player.allowFullscreen = true;
+  }
+  player.className = 'vid-frame';
 
   videoFacades.set(card, buttonEl);
-  buttonEl.replaceWith(iframe);
-  iframe.focus();
+  buttonEl.replaceWith(player);
+  player.focus();
+}
+
+/**
+ * Si un MP4 local todavía no fue subido (o falla al cargar), esconde su
+ * tarjeta; si no queda ninguna visible, esconde todo el bloque. Así el
+ * portfolio nunca muestra videos rotos.
+ */
+function hideBrokenLocalVideo(video) {
+  const card = video.closest('.vid-card');
+  const block = video.closest('[data-local-videos]');
+  if (!card || !block) return;
+  card.hidden = true;
+  if (!block.querySelector('.vid-card:not([hidden])')) block.hidden = true;
+}
+
+function initLocalVideoFallback() {
+  // 'error' no burbujea: se escucha en fase de captura.
+  document.addEventListener('error', (event) => {
+    if (event.target instanceof HTMLVideoElement) hideBrokenLocalVideo(event.target);
+  }, true);
+  // Por si el error ocurrió antes de registrar el listener.
+  const check = () => document.querySelectorAll('[data-local-videos] video').forEach((v) => {
+    if (v.error) hideBrokenLocalVideo(v);
+  });
+  check();
+  window.addEventListener('load', check);
 }
 
 function initDelegatedActions() {
@@ -313,6 +355,7 @@ function initDelegatedActions() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initSiteChrome('portfolio.html');
+  initLocalVideoFallback();
   initDelegatedActions();
   initReveal();
 });
