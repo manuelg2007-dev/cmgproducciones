@@ -34,6 +34,18 @@ const galleries = {
     'img/infantil/pablo/pablo-09.webp',
     'img/infantil/pablo/pablo-10.webp',
   ],
+  'infantil-emma': [
+    'img/infantil/emma/emma-01.webp',
+    'img/infantil/emma/emma-02.webp',
+    'img/infantil/emma/emma-03.webp',
+    'img/infantil/emma/emma-04.webp',
+    'img/infantil/emma/emma-05.webp',
+    'img/infantil/emma/emma-06.webp',
+    'img/infantil/emma/emma-07.webp',
+    'img/infantil/emma/emma-08.webp',
+    'img/infantil/emma/emma-09.webp',
+    'img/infantil/emma/emma-10.webp',
+  ],
   'infantil-zadkiel': [
     'img/infantil/zadkiel/zadkiel-01.webp',
     'img/infantil/zadkiel/zadkiel-02.webp',
