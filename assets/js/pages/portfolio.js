@@ -104,6 +104,12 @@ const galleries = {
     'img/quince/giannina/giannina-prexv-07.webp', 'img/quince/giannina/giannina-prexv-08.webp', 'img/quince/giannina/giannina-prexv-09.webp',
     'img/quince/giannina/giannina-prexv-10.webp',
   ],
+  'quince-paula-prexv': [
+    'img/quince/paula/paula-prexv-01.webp', 'img/quince/paula/paula-prexv-02.webp', 'img/quince/paula/paula-prexv-03.webp',
+    'img/quince/paula/paula-prexv-04.webp', 'img/quince/paula/paula-prexv-05.webp', 'img/quince/paula/paula-prexv-06.webp',
+    'img/quince/paula/paula-prexv-07.webp', 'img/quince/paula/paula-prexv-08.webp', 'img/quince/paula/paula-prexv-09.webp',
+    'img/quince/paula/paula-prexv-10.webp',
+  ],
   'quince-jimena-prexv': [
     'img/quince/jimena/prexv/CMG_7760.webp', 'img/quince/jimena/prexv/CMG_7844.webp', 'img/quince/jimena/prexv/CMG_7869.webp',
     'img/quince/jimena/prexv/CMG_7881.webp', 'img/quince/jimena/prexv/CMG_7901.webp', 'img/quince/jimena/prexv/CMG_7910.webp',
