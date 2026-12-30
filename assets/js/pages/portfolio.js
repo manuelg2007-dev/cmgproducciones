@@ -166,6 +166,13 @@ const galleries = {
     'img/bodas/boda-jimmy/boda-jimmy-07.webp', 'img/bodas/boda-jimmy/boda-jimmy-08.webp', 'img/bodas/boda-jimmy/boda-jimmy-09.webp',
     'img/bodas/boda-jimmy/boda-jimmy-10.webp',
   ],
+  'bodas-marcos-mariela': [
+    'img/bodas/boda-marcos-mariela/boda-marcos-mariela-01.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-02.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-03.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-04.webp',
+    'img/bodas/boda-marcos-mariela/boda-marcos-mariela-05.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-06.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-07.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-08.webp',
+    'img/bodas/boda-marcos-mariela/boda-marcos-mariela-09.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-10.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-11.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-12.webp',
+    'img/bodas/boda-marcos-mariela/boda-marcos-mariela-13.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-14.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-15.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-16.webp',
+    'img/bodas/boda-marcos-mariela/boda-marcos-mariela-17.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-18.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-19.webp', 'img/bodas/boda-marcos-mariela/boda-marcos-mariela-20.webp',
+  ],
   'bodas-ana-nelson': [
     'img/bodas/boda-ana-nelson/boda-ana-nelson-01.webp', 'img/bodas/boda-ana-nelson/boda-ana-nelson-02.webp', 'img/bodas/boda-ana-nelson/boda-ana-nelson-03.webp', 'img/bodas/boda-ana-nelson/boda-ana-nelson-04.webp', 'img/bodas/boda-ana-nelson/boda-ana-nelson-05.webp',
     'img/bodas/boda-ana-nelson/boda-ana-nelson-06.webp', 'img/bodas/boda-ana-nelson/boda-ana-nelson-07.webp', 'img/bodas/boda-ana-nelson/boda-ana-nelson-08.webp', 'img/bodas/boda-ana-nelson/boda-ana-nelson-09.webp', 'img/bodas/boda-ana-nelson/boda-ana-nelson-10.webp',
