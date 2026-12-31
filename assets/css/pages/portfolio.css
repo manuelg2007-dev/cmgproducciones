@@ -487,3 +487,6 @@ body.vid-open { overflow: hidden; }
   .nav-links { display: none; }
   .hamburger { display: flex; }
 }
+
+/* Colaciones: retratos verticales, el recorte cuadrado prioriza los rostros */
+#cat-colaciones .ev-thumb img { object-position: center 20%; }

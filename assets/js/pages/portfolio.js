@@ -191,6 +191,18 @@ const galleries = {
     'img/empresas/a3vte/a3vte-12.webp', 'img/empresas/a3vte/a3vte-13.webp', 'img/empresas/a3vte/a3vte-15.webp',
     'img/empresas/a3vte/a3vte-16.webp',
   ],
+  'colaciones-sagrado-corazon': [
+    'img/colaciones/sagrado-corazon-2026/colacion-01.webp',
+    'img/colaciones/sagrado-corazon-2026/colacion-02.webp',
+    'img/colaciones/sagrado-corazon-2026/colacion-03.webp',
+    'img/colaciones/sagrado-corazon-2026/colacion-04.webp',
+    'img/colaciones/sagrado-corazon-2026/colacion-05.webp',
+    'img/colaciones/sagrado-corazon-2026/colacion-06.webp',
+    'img/colaciones/sagrado-corazon-2026/colacion-07.webp',
+    'img/colaciones/sagrado-corazon-2026/colacion-08.webp',
+    'img/colaciones/sagrado-corazon-2026/colacion-09.webp',
+    'img/colaciones/sagrado-corazon-2026/colacion-10.webp',
+  ],
   'contenido-yolo': [
     'img/contenido/yolo/yolo-01.webp', 'img/contenido/yolo/yolo-02.webp', 'img/contenido/yolo/yolo-03.webp',
     'img/contenido/yolo/yolo-04.webp', 'img/contenido/yolo/yolo-05.webp', 'img/contenido/yolo/yolo-06.webp',
